@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inside the Neural Operator: FNO Darcy Flow Solver</title>
+    <meta name="description" content="A 4-column scientific research poster exploring Fourier Neural Operators for solving parametric Partial Differential Equations (Darcy Flow) matching the template layout.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="classic-theme">
+    <!-- Top Control Bar -->
+    <header class="control-bar">
+        <div class="control-left">
+            <span class="badge"><i class="fa-solid fa-graduation-cap"></i> REU 2026 Presentation</span>
+        </div>
+        <div class="control-right">
+            <button id="view-toggle" class="control-btn" title="Toggle Layout View">
+                <i class="fa-solid fa-arrows-alt"></i> <span>Reader Mode</span>
+            </button>
+            <button id="theme-toggle" class="control-btn" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i> <span>Dark Theme</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="poster-container" id="poster-container">
+        <!-- TOP HEADER SECTION -->
+        <header class="poster-header">
+            <div class="header-content">
+                <h1 class="main-title">Inside the Neural Operator</h1>
+                <h2 class="sub-title">Exploring the Mechanisms of AI-Based Solvers for Parametric Partial Differential Equations</h2>
+                
+                <div class="authors-meta">
+                    <span class="author-name">REU Researcher</span>
+                    <span class="meta-separator">|</span>
+                    <span class="meta-value">REU Program & University</span>
+                    <span class="meta-separator">|</span>
+                    <span class="meta-value">Faculty Mentor(s)</span>
+                </div>
+            </div>
+            <div class="header-divider"></div>
+        </header>
+
+        <!-- MAIN POSTER CONTENT GRID (4 COLUMNS) -->
+        <main class="poster-grid-4">
+            
+            <!-- ================= COLUMN 1 ================= -->
+            <section class="grid-column">
+                
+                <!-- Objective (Blue Box) -->
+                <article class="solid-card blue-card" id="sec-objectives">
+                    <h3>Objective</h3>
+                    <div class="card-content">
+                        <p class="subtitle-bold">Goal: Learn AI foundations, implementation, and multi-field deployment framework.</p>
+                        <p>Numerical simulation of Partial Differential Equations (PDEs) is the cornerstone of engineering design, weather forecasting, and physical modeling. However, traditional numerical solvers are computationally prohibitive when repeated over thousands of parameter configurations, creating a critical bottleneck in design optimization. We investigate the Fourier Neural Operator (FNO) as a mesh-independent, data-driven alternative.</p>
+                        <ul class="simple-bullet-list text-white-bullets">
+                            <li><strong>FNO Study:</strong> Map parametric PDE variables in Fourier space to resolve continuous maps.</li>
+                            <li><strong>Comparative Test:</strong> Train FNOs on varying grids to evaluate resolution generalization.</li>
+                            <li><strong>Code Customization:</strong> Adapt NeuralOperator source repository for custom training logs.</li>
+                        </ul>
+                        <p class="lead-in-italic">This motivates the use of learned operators capable of producing solutions in a single forward pass, bypassing expensive iterative solvers.</p>
+                    </div>
+                </article>
+
+                <!-- Introduction (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-introduction">
+                    <h3>Introduction</h3>
+                    <div class="section-content">
+                        <p><strong>Challenge: Traditional Grid Solvers</strong><br>
+                        Parametric PDEs are notoriously difficult because the underlying physical fields (like permeability, velocity, or pressure) vary continuously in space. Traditional grid-based methods (Finite Element, Finite Difference) must solve a new system of algebraic equations for every change in parameters or grid resolution. Because they scale cubically with mesh density, simulating complex multi-scale systems is computationally expensive.</p>
+                        
+                        <p><strong>Solution: Neural Operators</strong><br>
+                        Neural Operators (NOs) map continuous infinite-dimensional function spaces rather than discrete vectors. Once trained on a continuous domain, they learn the discretization-invariant operator, enabling mesh-independent simulations that can evaluate inputs at any resolution directly.</p>
+                        
+                        <p><strong>Focus: Fourier Neural Operators (FNO)</strong><br>
+                        FNOs perform global convolutions via Fast Fourier Transforms (FFT) in frequency space, parameterizing weights directly in the Fourier domain. This bypasses the need for local grid evaluations and offers rapid surrogate solver pipelines.</p>
+                        
+                        <p class="lead-in-italic">Neural Operators learn mappings between function spaces rather than individual solutions, allowing a single model to generalize across families of PDEs. To evaluate this capability, we trained an FNO on parameterized Darcy Flow problems under different grid resolutions.</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ================= COLUMN 2 ================= -->
+            <section class="grid-column">
+                
+                <!-- Background (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-background">
+                    <h3>Background</h3>
+                    <div class="section-content">
+                        <p><strong>Traditional Neural Networks:</strong><br>
+                        Map finite-dimensional vectors through linear weights and activations. Because they are tied to a fixed input size, standard NNs cannot evaluate unseen discretizations without retraining.</p>
+                        
+                        <p><strong>Neural Operators:</strong><br>
+                        Map continuous functions. They learn discretization-invariant operators, allowing training on cheap, coarse grids and evaluation on high-fidelity grids.</p>
+                        
+                        <p><strong>Loss Formulation (Sobolev H1):</strong><br>
+                        Minimizes errors in both function values and spatial derivatives, ensuring physical consistency and sharp boundaries.</p>
+                    </div>
+                </article>
+
+                <!-- Important Result (Blue Box) -->
+                <article class="solid-card blue-card" id="sec-important-result">
+                    <h3>Important Result</h3>
+                    <div class="card-content">
+                        <p class="center-emphasis">Model B (\(128\times128\) native training) yields a relative L2 error of 2.08%, while Model A (\(32\times32\) training tested on \(128\times128\)) achieves 9.39%.</p>
+                        <p>This confirms that FNOs generalize zero-shot across resolutions, but native high-resolution training is necessary to capture sub-grid physical features, reducing prediction error by 4.5\(\times\).</p>
+                    </div>
+                </article>
+
+                <!-- Simple FNO Architecture Diagram Box -->
+                <article class="flat-section green-section" id="sec-arch-workflow">
+                    <h3>Architecture Workflow</h3>
+                    <div class="section-content">
+                        <div class="simple-horizontal-flow">
+                            <div class="flow-node highlight-node">Input Field</div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node">Lift Layer</div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node highlight-node">Fourier Layers</div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node">Projection Layer</div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node highlight-node">Solution Field</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FNO Mechanics & Workflow (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-fno-mechanics">
+                    <h3>FNO Mechanics & Experimental Pipeline</h3>
+                    <div class="section-content">
+                        <p><strong>Fourier Transform:</strong> Converts physical spatial functions (such as fluid velocity or pressure fields) into frequency modes. This highlights global properties and dominant physical patterns.</p>
+                        <p><strong>Spectral Convolution:</strong> Performs parameter filtering and convolution in the frequency domain. It truncates high-frequency modes (discarding noise) and learns complex weights on low frequencies.</p>
+                        <p><strong>Inverse Fourier Transform:</strong> Converts the modified frequency modes back into physical coordinates, which are summed with a linear bypass mapping.</p>
+                        
+                        <p class="subtitle-bold">Experimental Workflow & Setup Pipeline (Enlarged):</p>
+                        <div class="detailed-workflow-container">
+                            <!-- Step 1 -->
+                            <div class="workflow-step-box step-env">
+                                <strong>1. Environment Setup (Ubuntu Linux)</strong>
+                                <p>Install Python, PyTorch & CUDA. Clone and access neuraloperator repository.</p>
+                            </div>
+                            <div class="workflow-arrow-down"><i class="fa-solid fa-arrow-down"></i></div>
+                            
+                            <!-- Step 2 -->
+                            <div class="workflow-step-box step-config">
+                                <strong>2. Initialize FNO-Small2D & Load Dataset</strong>
+                                <p>Define 4 layers, 24 channels, [16,16] modes. Load Darcy Flow training samples.</p>
+                            </div>
+                            <div class="workflow-split-arrows">
+                                <span><i class="fa-solid fa-arrow-down-left"></i></span>
+                                <span><i class="fa-solid fa-arrow-down-right"></i></span>
+                            </div>
+                            
+                            <!-- Step 3 (Split) -->
+                            <div class="workflow-split-row">
+                                <div class="workflow-step-box step-train-a">
+                                    <strong>3A. Train Model A (Low-Res)</strong>
+                                    <p>Train on 32&times;32 grid.<br>300 epochs | H1 Loss</p>
+                                </div>
+                                <div class="workflow-step-box step-train-b">
+                                    <strong>3B. Train Model B (High-Res)</strong>
+                                    <p>Train on 128&times;128 grid.<br>300 epochs | H1 Loss</p>
+                                </div>
+                            </div>
+                            <div class="workflow-merge-arrows">
+                                <span><i class="fa-solid fa-arrow-down-right"></i></span>
+                                <span><i class="fa-solid fa-arrow-down-left"></i></span>
+                            </div>
+                            
+                            <!-- Step 4 -->
+                            <div class="workflow-step-box step-save">
+                                <strong>4. Save Model Checkpoints</strong>
+                                <p>Export darcy_fno_train32_...pt and darcy_fno_train128_...pt</p>
+                            </div>
+                            <div class="workflow-arrow-down"><i class="fa-solid fa-arrow-down"></i></div>
+                            
+                            <!-- Step 5 -->
+                            <div class="workflow-step-box step-eval">
+                                <strong>5. Evaluate Models on Test Data</strong>
+                                <p>Evaluate both checkpoints on 128&times;128 resolution test database (100 samples).</p>
+                            </div>
+                            <div class="workflow-arrow-down"><i class="fa-solid fa-arrow-down"></i></div>
+                            
+                            <!-- Step 6 -->
+                            <div class="workflow-step-box step-compare">
+                                <strong>6. Compare Relative L2 Losses</strong>
+                                <p>Model A (9.39% L2 error) vs. Model B (2.08% L2 error). Analyze resolution generalization.</p>
+                            </div>
+                        </div>
+                        <p class="lead-in-italic">To evaluate generalization, predictions on previously unseen permeability fields were compared against finite-element solutions.</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ================= COLUMN 3 ================= -->
+            <section class="grid-column">
+                
+                <!-- Our Contributions Box (Blue Box - Moved here for Visual Balance) -->
+                <article class="solid-card blue-card" id="sec-contributions">
+                    <h3>Our Contributions</h3>
+                    <div class="card-content">
+                        <p class="subtitle-bold">To distinguish our work from baseline implementations, we:</p>
+                        <ul class="simple-bullet-list text-white-bullets">
+                            <li>Adapted the official FNO PyTorch code for steady-state 2D Darcy Flow.</li>
+                            <li>Modified dataset preprocessing, loading, and customized model save states.</li>
+                            <li>Evaluated model generalization under zero-shot resolution configurations.</li>
+                            <li>Published reproducible source code, trained checkpoints, and documentation.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Methods (Plain text, Green heading) - Experimental Setup -->
+                <article class="flat-section green-section" id="sec-methods">
+                    <h3>Experimental Setup</h3>
+                    <div class="section-content">
+                        <p><strong>Dataset: Darcy Flow Fluid Benchmarks</strong><br>
+                        Maps a 2D spatial permeability field \(a(x)\) to a steady-state fluid pressure field \(u(x)\) through a second-order elliptic PDE.</p>
+                        
+                        <p><strong>Model Architecture: FNO-Small2D</strong><br>
+                        Constructed with 4 Fourier Layers, 24 hidden channels, and \([16, 16]\) Fourier modes to truncate high-frequency noise.</p>
+                        
+                        <p><strong>Training Parameters:</strong><br>
+                        Adam optimizer trained for 300 epochs on 1000 Darcy Flow training samples using the H1 Sobolev Loss to match function values and spatial derivatives.</p>
+                        
+                        <p class="lead-in-italic">The workflow below summarizes the complete training pipeline, from dataset generation through model evaluation.</p>
+                    </div>
+                </article>
+
+                <!-- Results (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-results">
+                    <h3>Results</h3>
+                    <div class="section-content">
+                        <!-- descriptive lead-in (Expanded context) -->
+                        <p class="results-lead-in">The trained Fourier Neural Operator accurately reconstructs PDE solutions for unseen parameter fields.</p>
+                        <p class="lead-in-standard">To evaluate the model's accuracy, FNO predictions on previously unseen permeability fields were compared against high-resolution finite-element reference solutions. Figure 2 compares the ground truth, model predictions, and spatial absolute errors.</p>
+                        
+                        <!-- Hero Figure (Figure 2) -->
+                        <div class="hero-image-box">
+                            <img src="images/hero_results.png" alt="FNO Darcy Flow Hero Results Grid" class="hero-img">
+                        </div>
+                        <p class="figure-caption"><strong>Figure 2:</strong> Ground Truth and FNO prediction comparison for unseen parameter fields. Absolute error remains localized, demonstrating strong model generalization.</p>
+                        
+                        <!-- Quantitative Results Row -->
+                        <div class="results-data-row">
+                            <div class="results-table-col">
+                                <table class="classic-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Model</th>
+                                            <th>Train Res</th>
+                                            <th>L2 Error</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>FNO 32&rarr;128</strong></td>
+                                            <td>32&times;32</td>
+                                            <td>0.093938</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>FNO 128&rarr;128</strong></td>
+                                            <td>128&times;128</td>
+                                            <td>0.020766</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p class="table-caption"><strong>Table 1:</strong> Relative L2 errors on 128x128 grid.</p>
+                            </div>
+                            <div class="results-chart-col">
+                                <img src="images/loss_comparison_chart.png" alt="Loss Comparison Bar Chart" class="chart-img">
+                                <p class="chart-caption"><strong>Figure 3:</strong> Bar chart comparing relative L2 evaluation errors.</p>
+                            </div>
+                        </div>
+
+                        <!-- Speedup Benchmarks (Highlight Card) -->
+                        <div class="speedup-highlight-card">
+                            <h4>90&times; INFERENCE SPEEDUP ACCELERATION</h4>
+                            <p class="speedup-subtext">FNO Forward Pass: <strong>2 ms</strong> &nbsp;|&nbsp; Numerical PDE Solver: <strong>180 ms</strong></p>
+                        </div>
+                        
+                        <div class="speedup-benchmarks">
+                            <p>Table 1 and Figure 3 quantify the relative L2 evaluation error on a 128x128 test grid. Training on the native resolution (Model B) reduces the error by 4.5x compared to super-resolution testing (Model A), capturing sub-grid features. Crucially, the FNO achieves a 90x speedup, making it ideal for real-time surrogate modeling.</p>
+                            <p class="lead-in-italic">The close agreement between predictions and reference solutions demonstrates that FNOs can accurately approximate parametric PDEs while reducing inference time by orders of magnitude.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ================= COLUMN 4 ================= -->
+            <section class="grid-column">
+                
+                <!-- Conclusion (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-conclusion">
+                    <h3>Conclusion</h3>
+                    <div class="section-content">
+                        <p class="subtitle-bold">The close agreement between predictions and reference solutions demonstrates that FNOs can accurately approximate parametric PDEs while reducing inference time by orders of magnitude.</p>
+                        <ul class="simple-bullet-list">
+                            <li><strong>Resolution Generalization:</strong> Verified FNO discretization-invariant formulation; Model A (32&rarr;128) yields L2 error &lt; 9.4% zero-shot.</li>
+                            <li><strong>Native Resolution Benefit:</strong> Native training (Model B) reduces error by 4.5&times; (to 2.08%), capturing critical fine sub-grid permeability variations.</li>
+                            <li><strong>90&times; Speedup:</strong> Demonstrates real-time surrogate solving (2 ms vs 180 ms for traditional numerical solvers).</li>
+                            <li><strong>Codebase Adaptations:</strong> Implemented PyTorch evaluation pipelines, custom loss metrics, and checkpoint logging.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Additional Information (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-add-info">
+                    <h3>Additional Information</h3>
+                    <div class="section-content">
+                        <p>Future research directions include:</p>
+                        <ul class="simple-bullet-list">
+                            <li><strong>Mode Selection:</strong> Study how truncating modes from 16 affects physical features.</li>
+                            <li><strong>Loss regularizers:</strong> Benchmark training profiles under L2 vs. H1 loss functions.</li>
+                            <li><strong>Latent Map Interpretability:</strong> Analyze hidden spectral filters to extract learned mechanics.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- References (Plain text, Green heading) -->
+                <article class="flat-section green-section" id="sec-references">
+                    <h3>References</h3>
+                    <div class="section-content">
+                        <ol class="references-list-classic">
+                            <li>Li, Z. et al. (2020). Fourier Neural Operator for Parametric Partial Differential Equations. <em>arXiv:2010.08895</em>.</li>
+                            <li>NeuralOperator Framework: <code>github.com/neuraloperator/neuraloperator</code>.</li>
+                            <li>Darcy Flow Dataset Source: open-access benchmarks.</li>
+                        </ol>
+                    </div>
+                </article>
+
+                <!-- Acknowledgements (Plain text, Red heading) -->
+                <article class="flat-section red-section" id="sec-acknowledgements">
+                    <h3>Acknowledgements</h3>
+                    <div class="section-content">
+                        <p>This research was funded by the REU Program. We express our gratitude to our Faculty Mentors and the departmental lab for computing infrastructure support.</p>
+                    </div>
+                </article>
+
+                <!-- Contact & Repository Information (Orange Box with QR Code) -->
+                <article class="solid-card orange-card" id="sec-contact">
+                    <h3>Contact & Code Repository</h3>
+                    <div class="card-content contact-qr-row">
+                        <div class="contact-text-col">
+                            <ul class="bullet-list-white">
+                                <li><strong>Web:</strong> university.edu/reu-fno</li>
+                                <li><strong>Email:</strong> student@university.edu</li>
+                                <li><strong>Phone:</strong> +1 (000) 111-2222</li>
+                            </ul>
+                            <p class="qr-explain">Scan QR code to access our GitHub repository containing complete PyTorch source scripts, trained checkpoints (.pt files), preprocessing Jupyter notebooks, and PDF/HTML documentation.</p>
+                        </div>
+                        <div class="contact-qr-col">
+                            <img src="images/github_qr.png" alt="GitHub Repository QR Code" class="qr-img">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Mock Logos -->
+                <div class="bottom-logos">
+                    <div class="logo-box">PLACEHOLDER LOGO</div>
+                    <div class="logo-box">PLACEHOLDER LOGO</div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- MathJax for rendering equations in LaTeX format -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Custom Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

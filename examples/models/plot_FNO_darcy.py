@@ -223,7 +223,7 @@ for index in range(3):
 
 fig.suptitle("FNO predictions on 16x16 Darcy-Flow data", y=0.98)
 plt.tight_layout()
-fig.show()
+plt.show(block=True)
 
 
 # %%
@@ -279,7 +279,7 @@ for index in range(3):
 
 fig.suptitle("Zero-shot super-resolution: 16x16 → 32x32", y=0.98)
 plt.tight_layout()
-fig.show()
+plt.show(block=True)
 
 # %%
 # .. raw:: html
